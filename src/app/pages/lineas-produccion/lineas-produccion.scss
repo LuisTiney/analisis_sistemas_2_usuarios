@@ -1,0 +1,82 @@
+.produccion-section {
+  background-color: #854d04; // Fondo gris oscuro
+  padding: 4rem 2rem;
+  text-align: center;
+
+  .main-title {
+    color: #1e4c91; // Azul fuerte
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .sub-title {
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .paso-card {
+    background: #d9d9d9; // Gris claro
+    border-radius: 15px;
+    padding: 1rem;
+    width: 300px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #000;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: #111;
+    }
+
+    // Animación fadeInUp
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s ease forwards;
+  }
+
+  // Animación escalonada para cada tarjeta
+  .paso-card:nth-child(1) {
+    animation-delay: 0.3s;
+  }
+
+  .paso-card:nth-child(2) {
+    animation-delay: 0.5s;
+  }
+
+  .paso-card:nth-child(3) {
+    animation-delay: 0.7s;
+  }
+}
+
+// Keyframes para animación fadeInUp
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

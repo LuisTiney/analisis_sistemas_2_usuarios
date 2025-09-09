@@ -1,0 +1,37 @@
+<section class="contacto-section">
+  <h2 class="section-title">Contáctanos</h2>
+
+  <mat-card class="info-card">
+    <p>
+      Puedes visitarnos en San Juan La Laguna, Sololá, Guatemala.<br>
+      También puedes escribirnos o llamarnos por los siguientes medios:
+    </p>
+
+    <ul>
+      <li>📧 Correo: <strong>info@cooperativamaya.org</strong></li>
+      <li>📞 Teléfono: <strong>+502 1234 5678</strong></li>
+      <li>📍 Dirección: Calle principal, San Juan La Laguna</li>
+    </ul>
+  </mat-card>
+
+  <mat-card class="form-card">
+    <form class="contact-form">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Nombre</mat-label>
+        <input matInput [(ngModel)]="nombre" name="nombre" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Correo Electrónico</mat-label>
+        <input matInput type="email" [(ngModel)]="correo" name="correo" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Mensaje</mat-label>
+        <textarea matInput rows="4" [(ngModel)]="mensaje" name="mensaje" required></textarea>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary">Enviar</button>
+    </form>
+  </mat-card>
+</section>

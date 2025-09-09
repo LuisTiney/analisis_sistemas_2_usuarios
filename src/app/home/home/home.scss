@@ -1,0 +1,137 @@
+.hero-section {
+  position: relative;
+}
+//texto
+.company-name {
+  margin-top: 1rem;
+  font-size: 3rem; /* Tamaño grande */
+  color: #fff; /* Blanco para fondo oscuro */
+  text-align: center;
+  font-family: 'Georgia', serif; /* Estilo elegante */
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5); /* Sombra para resaltar */
+  letter-spacing: 2px;
+  animation: fadeInUp 1.5s ease forwards;
+  opacity: 0;
+}
+.hero-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* LOGO */
+.overlay-logo {
+  position: absolute;
+  top: 10%; /* sube un poco el logo */
+  left: 40%;
+  transform: translate(-20%, -50%);
+  opacity: 0;
+  text-align: center;
+  animation: fadeInUp 1.2s ease forwards;
+}
+
+.overlay-logo img {
+  width: 350px;
+}
+
+/* Animación suave al aparecer desde abajo */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -30%);
+  }
+  to {
+    opacity: 0.95;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* TARJETAS FLOTANTES */
+.services {
+  position: absolute;
+  bottom: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  width: 90%;
+}
+
+.service-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  padding: 1.5rem;
+  width: 280px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  cursor: pointer;
+
+  /* Animación inicial */
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s ease forwards;
+
+  /* Transición suave al hacer hover o click */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ICONOS DE COLORES */
+.service-card .icon {
+  font-size: 30px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  line-height: 50px;
+  margin: 0 auto 10px auto;
+  color: white;
+}
+
+.icon.green { background: #4caf50; }
+.icon.blue { background: #2196f3; }
+.icon.purple { background: #9c27b0; }
+
+/* Animaciones escalonadas */
+.service-card:nth-child(1) {
+  animation-delay: 0.3s;
+}
+.service-card:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.service-card:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+/* HOVER / CLICK ANIMACIÓN (rebote suave) */
+.service-card:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* RESPONSIVE PARA MÓVILES */
+@media (max-width: 768px) {
+  .services {
+    flex-direction: column;
+    align-items: center;
+    bottom: 2%;
+  }
+}
+
+/* KEYFRAMES DE ANIMACIÓN */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
