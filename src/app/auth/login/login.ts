@@ -1,25 +1,47 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { UsersService, User } from '../../services/users';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-login',
   standalone: true,
   imports: [
     CommonModule,
-    RouterModule,
+    FormsModule,
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,
-    MatButtonModule,
-    FormsModule
+    MatButtonModule
   ],
   templateUrl: './login.html',
   styleUrls: ['./login.scss']
 })
-export class LoginComponent {}
+export class LoginComponent {
+  username: string = '';
+  password: string = '';
+  error: string = '';
+
+  constructor(private usersService: UsersService, private router: Router) {}
+
+  login() {
+    const user: User | undefined = this.usersService.getUser(this.username, this.password);
+
+    if (!user) {
+      this.error = 'Usuario o contraseña incorrectos';
+      return;
+    }
+
+    // Redirige según rol
+    if (user.role === 'admin') {
+      this.router.navigate(['/admin']);
+    } else {
+      this.router.navigate(['/colaborador']);
+    }
+  }
+}
